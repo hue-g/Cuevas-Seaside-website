@@ -1,0 +1,393 @@
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --amber-wall:#C8983A;
+  --amber-glow:#E8B055;
+  --amber-light:#F5CC80;
+  --cream-wall:#E8DCC8;
+  --cream-light:#F5EFE2;
+  --cream-bg:#EDE4D0;
+  --wood-dark:#3A2010;
+  --wood-mid:#6B3E1E;
+  --charcoal:#1E1E1E;
+  --charcoal2:#2A2A2A;
+  --iron:#383838;
+  --text:#1A1208;
+  --text-muted:#6B5832;
+  --border:#C8A870;
+  --white:#FFFDF6;
+  --radius:12px;
+}
+body{font-family:'DM Sans',sans-serif;background:var(--cream-bg);color:var(--text);min-height:100vh;}
+
+/* NAV */
+nav{background:var(--charcoal);padding:16px 36px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100;border-bottom:2px solid var(--amber-wall);}
+.logo-wrap{display:flex;flex-direction:column;}
+.logo-name{font-family:'Playfair Display',serif;color:var(--white);font-size:19px;line-height:1.1;}
+.logo-sub{font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:var(--amber-glow);margin-top:2px;}
+.nav-links{display:flex;gap:24px;list-style:none;}
+.nav-links a{color:rgba(255,253,246,0.7);text-decoration:none;font-size:13px;transition:color 0.2s;}
+.nav-links a:hover{color:var(--amber-light);}
+.nav-cta{background:var(--amber-wall);color:var(--white);border:none;padding:9px 22px;border-radius:30px;font-size:13px;font-weight:500;cursor:pointer;transition:background 0.2s;font-family:'DM Sans',sans-serif;}
+.nav-cta:hover{background:var(--amber-glow);}
+
+/* HERO */
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:460px;}
+.hero-photo{position:relative;overflow:hidden;min-height:320px;}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center top;}
+.hero-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(to right,transparent 60%,var(--charcoal) 100%);}
+.hero-content{background:var(--charcoal2);display:flex;flex-direction:column;justify-content:center;padding:48px 44px;position:relative;}
+.hero-content::before{content:'';position:absolute;left:0;top:15%;bottom:15%;width:3px;background:linear-gradient(to bottom,transparent,var(--amber-wall),transparent);}
+.hero-tag{background:rgba(200,152,58,0.2);border:1px solid rgba(200,152,58,0.45);color:var(--amber-light);font-size:9px;padding:5px 14px;border-radius:20px;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:18px;display:inline-block;width:fit-content;}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(24px,3vw,40px);line-height:1.18;color:var(--white);margin-bottom:12px;}
+.hero h1 em{font-style:italic;color:var(--amber-glow);}
+.hero-loc{display:flex;align-items:center;gap:7px;font-size:12px;color:rgba(255,253,246,0.55);margin-bottom:20px;}
+.hero-loc::before{content:'📍';font-size:13px;}
+.hero p{font-size:13px;color:rgba(255,253,246,0.65);line-height:1.75;margin-bottom:28px;}
+.hero-badges{display:flex;flex-direction:column;gap:9px;}
+.badge{display:flex;align-items:center;gap:9px;font-size:13px;color:rgba(255,253,246,0.8);}
+.badge-dot{width:6px;height:6px;border-radius:50%;background:var(--amber-wall);flex-shrink:0;}
+.hero-cta{margin-top:28px;background:var(--amber-wall);color:var(--white);border:none;padding:12px 28px;border-radius:30px;font-size:13px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;width:fit-content;transition:background 0.2s;}
+.hero-cta:hover{background:var(--amber-glow);}
+
+/* SECTION */
+.section{padding:52px 36px;}
+.section-label{font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:var(--amber-wall);font-weight:500;margin-bottom:8px;}
+.section-title{font-family:'Playfair Display',serif;font-size:26px;color:var(--wood-dark);margin-bottom:7px;}
+.section-sub{font-size:13px;color:var(--text-muted);line-height:1.75;max-width:520px;margin-bottom:32px;}
+
+/* FLOORS */
+.floor-block{margin-bottom:32px;}
+.floor-header{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+.floor-pill{color:white;font-size:9px;font-weight:500;padding:5px 14px;border-radius:20px;letter-spacing:1px;text-transform:uppercase;}
+.floor-pill.second{background:var(--wood-mid);}
+.floor-pill.first{background:var(--amber-wall);}
+.floor-line{flex:1;height:1px;background:var(--border);}
+.floor-note{font-size:11px;color:var(--text-muted);}
+.rooms-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.room-card{background:var(--white);border-radius:var(--radius);border:1px solid var(--border);overflow:hidden;transition:transform 0.2s,box-shadow 0.2s;}
+.room-card:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(58,32,16,0.14);}
+.room-img{height:105px;display:flex;align-items:center;justify-content:center;font-size:38px;position:relative;}
+.room-img.r1{background:linear-gradient(135deg,#6B3E1E,#3A2010);}
+.room-img.r2{background:linear-gradient(135deg,#5C3518,#3A2010);}
+.room-img.r3{background:linear-gradient(135deg,#C8983A,#8B6018);}
+.room-img.r4{background:linear-gradient(135deg,#B8882A,#7A5010);}
+.floor-tag{position:absolute;top:8px;left:10px;background:rgba(0,0,0,0.4);color:rgba(255,255,255,0.9);font-size:9px;padding:3px 9px;border-radius:20px;}
+.room-body{padding:14px 16px;}
+.room-name{font-weight:500;font-size:14px;color:var(--wood-dark);margin-bottom:4px;}
+.room-desc{font-size:11px;color:var(--text-muted);margin-bottom:10px;line-height:1.55;}
+.room-price{font-family:'Playfair Display',serif;font-size:20px;color:var(--amber-wall);}
+.room-price span{font-family:'DM Sans',sans-serif;font-size:10px;color:var(--text-muted);}
+
+/* EXCLUSIVE */
+.exclusive-card{background:var(--charcoal);border-radius:16px;padding:28px 32px;display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:28px;flex-wrap:wrap;border:1px solid rgba(200,152,58,0.35);}
+.exclusive-tag{background:rgba(200,152,58,0.18);color:var(--amber-light);font-size:9px;padding:4px 12px;border-radius:20px;letter-spacing:1.5px;text-transform:uppercase;display:inline-block;margin-bottom:10px;}
+.exclusive-title{font-family:'Playfair Display',serif;font-size:20px;color:var(--white);margin-bottom:5px;}
+.exclusive-desc{font-size:12px;color:rgba(255,253,246,0.6);line-height:1.65;max-width:360px;}
+.exclusive-amount{font-family:'Playfair Display',serif;font-size:36px;color:var(--amber-light);}
+.exclusive-note{font-size:11px;color:rgba(255,253,246,0.4);margin-top:2px;text-align:right;}
+.exclusive-btn{background:var(--amber-wall);color:var(--white);border:none;padding:10px 22px;border-radius:30px;font-size:12px;font-weight:500;cursor:pointer;margin-top:12px;display:block;font-family:'DM Sans',sans-serif;transition:background 0.2s;}
+.exclusive-btn:hover{background:var(--amber-glow);}
+
+/* AMENITIES */
+.amenities-section{background:var(--cream-light);padding:52px 36px;border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.amenities-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin-top:28px;}
+.amenity{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:18px 14px;text-align:center;}
+.amenity-icon{font-size:26px;margin-bottom:7px;}
+.amenity-name{font-size:12px;color:var(--wood-dark);font-weight:500;}
+.amenity-desc{font-size:10px;color:var(--text-muted);margin-top:2px;}
+
+/* BOOKING */
+.booking-section{background:var(--charcoal2);padding:52px 36px;}
+.booking-section .section-label{color:var(--amber-glow);}
+.booking-section .section-title{color:var(--white);}
+.booking-section .section-sub{color:rgba(255,253,246,0.55);}
+.booking-wrap{max-width:660px;margin:0 auto;}
+.booking-card{background:var(--cream-light);border:1.5px solid var(--border);border-radius:16px;padding:32px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
+.form-row.single{grid-template-columns:1fr;}
+.form-group{display:flex;flex-direction:column;gap:5px;}
+.form-group label{font-size:10px;font-weight:500;color:var(--wood-dark);text-transform:uppercase;letter-spacing:1px;}
+.form-group input,.form-group select,.form-group textarea{padding:10px 13px;border:1.5px solid var(--border);border-radius:8px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text);background:var(--white);outline:none;transition:border 0.2s;}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--amber-wall);}
+.form-group textarea{resize:vertical;min-height:76px;}
+.form-divider{height:1px;background:var(--border);margin:18px 0;}
+.price-summary{display:flex;justify-content:space-between;align-items:center;margin:14px 0 22px;}
+.price-label{font-size:13px;color:var(--text-muted);}
+.price-total{font-family:'Playfair Display',serif;font-size:26px;color:var(--wood-dark);}
+.submit-btn{width:100%;background:var(--amber-wall);color:white;border:none;padding:14px;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;cursor:pointer;transition:background 0.2s;}
+.submit-btn:hover{background:var(--amber-glow);}
+.success-msg{display:none;background:#FEF8E8;border:1.5px solid var(--amber-wall);border-radius:10px;padding:16px;text-align:center;color:var(--wood-dark);font-size:13px;margin-top:14px;}
+
+/* GALLERY PLACEHOLDER */
+.gallery-section{background:var(--cream-bg);padding:52px 36px;}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:28px;}
+.gallery-cell{border-radius:10px;height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;transition:transform 0.2s;border:1px solid var(--border);}
+.gallery-cell:hover{transform:scale(1.03);}
+.gallery-cell span{font-size:10px;color:rgba(255,255,255,0.7);letter-spacing:1px;text-transform:uppercase;}
+.gc1{background:linear-gradient(135deg,#3A2010,#6B3E1E);}
+.gc2{background:linear-gradient(135deg,#C8983A,#8B6018);}
+.gc3{background:linear-gradient(135deg,#1E1E1E,#3A3A3A);}
+.gc4{background:linear-gradient(135deg,#8B6018,#C8983A);}
+.gc5{background:linear-gradient(135deg,#6B3E1E,#3A2010);}
+.gc6{background:linear-gradient(135deg,#3A3A3A,#1E1E1E);}
+
+/* FOOTER */
+footer{background:var(--charcoal);color:rgba(255,253,246,0.5);text-align:center;padding:36px 36px;font-size:12px;border-top:2px solid var(--amber-wall);}
+footer strong{color:var(--white);font-family:'Playfair Display',serif;font-size:20px;display:block;margin-bottom:3px;}
+footer .tagline{color:var(--amber-glow);font-size:9px;letter-spacing:2.5px;text-transform:uppercase;display:block;margin-bottom:14px;}
+footer .contact-row{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;margin-bottom:14px;}
+footer a{color:var(--amber-light);text-decoration:none;}
+footer .address{font-size:11px;color:rgba(255,253,246,0.4);margin-top:8px;}
+
+@media(max-width:640px){
+  .hero{grid-template-columns:1fr;}
+  .hero-photo{height:220px;}
+  .hero-photo::after{background:none;}
+  .rooms-grid,.form-row{grid-template-columns:1fr;}
+  nav{padding:14px 18px;}
+  .nav-links{display:none;}
+  .section,.amenities-section,.booking-section,.gallery-section{padding:36px 18px;}
+  .gallery-grid{grid-template-columns:repeat(2,1fr);}
+  .exclusive-card{flex-direction:column;text-align:center;}
+  .exclusive-note{text-align:center;}
+}
+</style>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+
+<!-- NAV -->
+<nav>
+  <div class="logo-wrap">
+    <div class="logo-name">Cuevas Seaside</div>
+    <div class="logo-sub">Transient House · Zambales</div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#rooms">Rooms</a></li>
+    <li><a href="#amenities">Amenities</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#book">Book</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('book').scrollIntoView({behavior:'smooth'})">Book Now</button>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-photo">
+    <img src="/mnt/user-data/uploads/1778049104715_image.png" alt="Cuevas Seaside building at night"/>
+  </div>
+  <div class="hero-content">
+    <div class="hero-tag">✦ Transient House &amp; Vacation Rental</div>
+    <h1>Welcome to<br/><em>Cuevas Seaside</em></h1>
+    <div class="hero-loc">Purok-5, La Paz, San Narciso, Zambales</div>
+    <p>A warm two-storey seaside retreat in the heart of Zambales — your home away from home, lit by golden lights and cooled by the sea breeze.</p>
+    <div class="hero-badges">
+      <div class="badge"><div class="badge-dot"></div>4 Rooms across 2 floors</div>
+      <div class="badge"><div class="badge-dot"></div>Seaside location in Zambales</div>
+      <div class="badge"><div class="badge-dot"></div>Whole building option available</div>
+      <div class="badge"><div class="badge-dot"></div>Air-conditioned &amp; fully furnished</div>
+    </div>
+    <button class="hero-cta" onclick="document.getElementById('book').scrollIntoView({behavior:'smooth'})">Reserve a Room →</button>
+  </div>
+</div>
+
+<!-- ROOMS -->
+<section class="section" id="rooms">
+  <div class="section-label">Our Rooms</div>
+  <div class="section-title">Pick your floor</div>
+  <div class="section-sub">We have 4 rooms across two floors — enjoy elevated views on the 2nd floor or easy ground-level access on the 1st floor. All rooms are air-conditioned and fully furnished.</div>
+
+  <div class="floor-block">
+    <div class="floor-header">
+      <div class="floor-pill second">2nd Floor</div>
+      <div class="floor-line"></div>
+      <div class="floor-note">Balcony · elevated view</div>
+    </div>
+    <div class="rooms-grid">
+      <div class="room-card">
+        <div class="room-img r1"><div class="floor-tag">2F · Room 1</div>🌿</div>
+        <div class="room-body">
+          <div class="room-name">Second Floor Room 1</div>
+          <div class="room-desc">Queen bed, air-conditioned, private toilet &amp; bath. Enjoy the wooden balcony and cool upstairs breeze.</div>
+          <div class="room-price">₱2,500 <span>/ night</span></div>
+        </div>
+      </div>
+      <div class="room-card">
+        <div class="room-img r2"><div class="floor-tag">2F · Room 2</div>🌿</div>
+        <div class="room-body">
+          <div class="room-name">Second Floor Room 2</div>
+          <div class="room-desc">Queen bed, air-conditioned, private toilet &amp; bath. Wake up to the elevated open-air view.</div>
+          <div class="room-price">₱2,500 <span>/ night</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="floor-block">
+    <div class="floor-header">
+      <div class="floor-pill first">1st Floor</div>
+      <div class="floor-line"></div>
+      <div class="floor-note">Ground level · easy access</div>
+    </div>
+    <div class="rooms-grid">
+      <div class="room-card">
+        <div class="room-img r3"><div class="floor-tag">1F · Room 1</div>🏖️</div>
+        <div class="room-body">
+          <div class="room-name">First Floor Room 1</div>
+          <div class="room-desc">Queen bed, air-conditioned, private toilet &amp; bath. Ground-floor convenience, steps from the seaside.</div>
+          <div class="room-price">₱3,500 <span>/ night</span></div>
+        </div>
+      </div>
+      <div class="room-card">
+        <div class="room-img r4"><div class="floor-tag">1F · Room 2</div>🏖️</div>
+        <div class="room-body">
+          <div class="room-name">First Floor Room 2</div>
+          <div class="room-desc">Queen bed, air-conditioned, private toilet &amp; bath. Ground-floor convenience, steps from the seaside.</div>
+          <div class="room-price">₱3,500 <span>/ night</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="exclusive-card">
+    <div>
+      <div class="exclusive-tag">★ Best Value</div>
+      <div class="exclusive-title">Whole Building Exclusive</div>
+      <div class="exclusive-desc">Book the entire two-storey building for your group — all 4 rooms, full access to every space. Ideal for families, barkadas, and reunions in Zambales.</div>
+      <button class="exclusive-btn" onclick="document.getElementById('roomtype').value='13000';calcTotal();document.getElementById('book').scrollIntoView({behavior:'smooth'})">Reserve Exclusive →</button>
+    </div>
+    <div>
+      <div class="exclusive-amount">₱13,000</div>
+      <div class="exclusive-note">per night · all 4 rooms</div>
+    </div>
+  </div>
+</section>
+
+<!-- AMENITIES -->
+<section class="amenities-section" id="amenities">
+  <div class="section-label">What's Included</div>
+  <div class="section-title">Seaside comforts</div>
+  <div class="amenities-grid">
+    <div class="amenity"><div class="amenity-icon">🌊</div><div class="amenity-name">Seaside Location</div><div class="amenity-desc">San Narciso, Zambales</div></div>
+    <div class="amenity"><div class="amenity-icon">📶</div><div class="amenity-name">Free WiFi</div><div class="amenity-desc">All areas covered</div></div>
+    <div class="amenity"><div class="amenity-icon">❄️</div><div class="amenity-name">Air Conditioning</div><div class="amenity-desc">All 4 rooms</div></div>
+    <div class="amenity"><div class="amenity-icon">🍳</div><div class="amenity-name">Kitchen Access</div><div class="amenity-desc">Shared cooking area</div></div>
+    <div class="amenity"><div class="amenity-icon">🔒</div><div class="amenity-name">Secure Premises</div><div class="amenity-desc">Safe &amp; private</div></div>
+    <div class="amenity"><div class="amenity-icon">🚗</div><div class="amenity-name">Free Parking</div><div class="amenity-desc">On-site parking</div></div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="booking-section" id="book">
+  <div class="booking-wrap">
+    <div class="section-label" style="text-align:center;">Reserve Your Stay</div>
+    <div class="section-title" style="text-align:center;margin-bottom:4px;">Book a Room</div>
+    <div class="section-sub" style="text-align:center;margin:0 auto 28px;">Fill in the form and we'll confirm your reservation within 2 hours.</div>
+    <div class="booking-card">
+      <div class="form-row">
+        <div class="form-group"><label>First Name</label><input type="text" placeholder="Juan" id="fname"/></div>
+        <div class="form-group"><label>Last Name</label><input type="text" placeholder="Dela Cruz" id="lname"/></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Email Address</label><input type="email" placeholder="you@email.com" id="email"/></div>
+        <div class="form-group"><label>Phone / Viber</label><input type="tel" placeholder="+63 9XX XXX XXXX" id="phone"/></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Check-in Date</label><input type="date" id="checkin" onchange="calcTotal()"/></div>
+        <div class="form-group"><label>Check-out Date</label><input type="date" id="checkout" onchange="calcTotal()"/></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Room / Package</label>
+          <select id="roomtype" onchange="calcTotal()">
+            <option value="2500">2nd Floor Room 1 — ₱2,500/night</option>
+            <option value="2500">2nd Floor Room 2 — ₱2,500/night</option>
+            <option value="3500">1st Floor Room 1 — ₱3,500/night</option>
+            <option value="3500">1st Floor Room 2 — ₱3,500/night</option>
+            <option value="13000">Whole Building Exclusive — ₱13,000/night</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Number of Guests</label>
+          <select id="guests">
+            <option>1 Guest</option><option>2 Guests</option><option>3 Guests</option>
+            <option>4 Guests</option><option>5 Guests</option><option>6+ Guests</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row single">
+        <div class="form-group"><label>Special Requests (optional)</label><textarea placeholder="Early check-in, extra pillows, celebrating an occasion..." id="requests"></textarea></div>
+      </div>
+      <div class="form-divider"></div>
+      <div class="price-summary">
+        <div>
+          <div class="price-label" id="nights-label">Select dates to see total</div>
+          <div class="price-label" style="font-size:11px;margin-top:2px;">Includes taxes &amp; fees</div>
+        </div>
+        <div class="price-total" id="price-total">—</div>
+      </div>
+      <button class="submit-btn" onclick="submitBooking()">Confirm Reservation →</button>
+      <div class="success-msg" id="success-msg">🌊 <strong>Booking received!</strong> We'll send a confirmation to your email within 2 hours. See you at Cuevas Seaside!</div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery-section" id="gallery">
+  <div class="section-label">Gallery</div>
+  <div class="section-title">A glimpse of Cuevas Seaside</div>
+  <div class="section-sub">Add your photos here to show guests what awaits them.</div>
+  <div class="gallery-grid">
+    <div class="gallery-cell gc1"><span style="color:rgba(255,255,255,0.5);font-size:10px;">Add Photo</span></div>
+    <div class="gallery-cell gc2"><span style="color:rgba(255,255,255,0.5);font-size:10px;">Add Photo</span></div>
+    <div class="gallery-cell gc3"><span style="color:rgba(255,255,255,0.5);font-size:10px;">Add Photo</span></div>
+    <div class="gallery-cell gc4"><span style="color:rgba(255,255,255,0.5);font-size:10px;">Add Photo</span></div>
+    <div class="gallery-cell gc5"><span style="color:rgba(255,255,255,0.5);font-size:10px;">Add Photo</span></div>
+    <div class="gallery-cell gc6"><span style="color:rgba(255,255,255,0.5);font-size:10px;">Add Photo</span></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <strong>Cuevas Seaside</strong>
+  <div class="tagline">Transient House · San Narciso, Zambales</div>
+  <div class="contact-row">
+    <span>📞 <a href="tel:+639XXXXXXXXX">+63 9XX XXX XXXX</a></span>
+    <span>📧 <a href="mailto:hello@cuevas-seaside.ph">hello@cuevas-seaside.ph</a></span>
+    <span>📍 Purok-5, La Paz, San Narciso, Zambales</span>
+  </div>
+  <div>© 2026 Cuevas Seaside. All rights reserved.</div>
+</footer>
+
+<script>
+function calcTotal(){
+  const cin=document.getElementById('checkin').value;
+  const cout=document.getElementById('checkout').value;
+  const rate=parseInt(document.getElementById('roomtype').value);
+  if(cin&&cout){
+    const nights=Math.round((new Date(cout)-new Date(cin))/(1000*60*60*24));
+    if(nights>0){
+      document.getElementById('nights-label').textContent=nights+' night'+(nights>1?'s':'');
+      document.getElementById('price-total').textContent='₱'+(nights*rate).toLocaleString('en-PH');
+    } else {
+      document.getElementById('nights-label').textContent='Check-out must be after check-in';
+      document.getElementById('price-total').textContent='—';
+    }
+  }
+}
+function submitBooking(){
+  const fname=document.getElementById('fname').value.trim();
+  const email=document.getElementById('email').value.trim();
+  const cin=document.getElementById('checkin').value;
+  const cout=document.getElementById('checkout').value;
+  if(!fname||!email||!cin||!cout){alert('Please fill in your name, email, and dates.');return;}
+  document.getElementById('success-msg').style.display='block';
+  const btn=document.querySelector('.submit-btn');
+  btn.textContent='Reservation Sent ✓';
+  btn.style.background='#4A7A30';
+  btn.disabled=true;
+}
+const today=new Date().toISOString().split('T')[0];
+document.getElementById('checkin').min=today;
+document.getElementById('checkout').min=today;
+</script>
